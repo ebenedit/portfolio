@@ -7,6 +7,7 @@
 .article-body { max-width: calc(var(--col) + 2 * var(--margin)); margin-inline: auto; padding-top: var(--section-gap); font-family: var(--font-text); font-size: var(--cs-text); line-height: 1.7; }  /* same text size as the case studies (Ester) */
 .article-body > p + p { margin-top: 1em; }
 .article-body b { font-weight: 600; }
+.article-body .article-lead { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); line-height: 1.5; margin-bottom: 1.5em; }  /* standfirst: the opening paragraph, larger (Ester) */
 .article-body h2 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(1.375rem, 1.1rem + 1.1vw, 2rem); line-height: calc(1.1em + 2px); margin-top: 2.2em; margin-bottom: 0.6em; }  /* as the case section titles */
 .article-body h2:first-child { margin-top: 0; }
 
