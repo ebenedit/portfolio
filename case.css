@@ -263,9 +263,9 @@
 }
 
 /* Teaser of a case still in progress (published Wallet: <body class="case is-teaser">): the page shows the hero, the
-   facts, 01 and 02, then fades to white with a grey "Coming soon". The local draft has no is-teaser class. */
+   facts, 01 to 03, then fades to white with a grey "Coming soon". The local draft has no is-teaser class. */
 .is-teaser .case-body { position: relative; padding-bottom: clamp(9rem, 7rem + 6vw, 12rem); }
-.is-teaser .case-body > :nth-child(n+3) { display: none; }  /* everything after 02 */
+.is-teaser .case-body > :nth-child(n+4) { display: none; }  /* everything after 03 */
 .is-teaser .case-body::after {
   content: "Coming soon"; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(16rem, 12rem + 10vw, 22rem); z-index: 2;
   display: flex; align-items: flex-end; justify-content: center; padding-bottom: clamp(2.5rem, 5vw, 4rem); box-sizing: border-box;
