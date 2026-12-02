@@ -263,12 +263,13 @@
 }
 
 /* Teaser of a case still in progress (published Wallet: <body class="case is-teaser">): the page shows the hero, the
-   facts and the start of 01, then fades to white with a grey "Coming soon". The local draft has no is-teaser class. */
-.is-teaser .case-body { position: relative; max-height: clamp(26rem, 22rem + 12vw, 34rem); overflow: hidden; }
+   facts, 01 and 02, then fades to white with a grey "Coming soon". The local draft has no is-teaser class. */
+.is-teaser .case-body { position: relative; padding-bottom: clamp(9rem, 7rem + 6vw, 12rem); }
+.is-teaser .case-body > :nth-child(n+3) { display: none; }  /* everything after 02 */
 .is-teaser .case-body::after {
-  content: "Coming soon"; position: absolute; inset: 0; z-index: 2;
-  display: flex; align-items: flex-end; justify-content: center; padding-bottom: clamp(2.5rem, 5vw, 4rem);
-  background: linear-gradient(to bottom, rgb(255 255 255 / 0) 15%, #fff 75%);
+  content: "Coming soon"; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(16rem, 12rem + 10vw, 22rem); z-index: 2;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: clamp(2.5rem, 5vw, 4rem); box-sizing: border-box;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0), #fff 55%);
   font-family: var(--font-display); font-weight: 400; font-size: clamp(1.25rem, 1rem + 1vw, 2rem); color: #b5b5ba;  /* lighter grey (Ester) */
 }
 
