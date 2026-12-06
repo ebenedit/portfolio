@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="fonts-mattone.css?v=1">
   <link rel="stylesheet" href="styles.css?v=138">
-  <link rel="stylesheet" href="case.css?v=64">
+  <link rel="stylesheet" href="case.css?v=65">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="case is-teaser" style="--case: #692aff;">
@@ -119,30 +119,29 @@
   </section>
 
   <!-- 04 -->
-  <section class="wrap cs" aria-labelledby="s4">
-    <header class="cs-head" data-reveal>
-      <p class="cs-num">04. Designing the critical journeys</p>
-      <h2 id="s4">Building trust from the first step</h2>
-    </header>
-    <div class="cs-copy cs-wide" data-reveal>
-      <p>Onboarding brought together one of the product’s biggest tensions: we wanted to make access easy, but we needed to collect personal information and verify users’ identities. Part of the process relied on a third-party provider, with limited scope for customisation, and requirements varied by country. We iterated through several versions to organise the steps and help users understand what they needed to do and why.</p>
-      <p>Payments on merchant sites introduced another scenario: some people would discover the wallet while trying to make a deposit. Registration became part of a task they had already started.</p>
-      <p>We designed that journey with particular attention to continuity between choosing the wallet, completing verification and making the payment.</p>
+  <section class="wrap cs cs-split" aria-labelledby="s4">
+    <div class="cs-text">
+      <header class="cs-head" data-reveal>
+        <p class="cs-num">04. Designing the critical journeys</p>
+        <h2 id="s4">Building trust from the first step</h2>
+      </header>
+      <div class="cs-copy" data-reveal>
+        <p>Onboarding brought together one of the product’s biggest tensions: we wanted to make access easy, but we needed to collect personal information and verify users’ identities. Part of the process relied on a third-party provider, with limited scope for customisation, and requirements varied by country. We iterated through several versions to organise the steps and help users understand what they needed to do and why.</p>
+        <p>Payments on merchant sites introduced another scenario: some people would discover the wallet while trying to make a deposit. Registration became part of a task they had already started.</p>
+        <p>We designed that journey with particular attention to continuity between choosing the wallet, completing verification and making the payment.</p>
+      </div>
     </div>
-    <div class="cs-pair">
-      <figure data-reveal>
-        <div class="cs-placeholder"><span>Image to come: the evolution of onboarding and the identity check flow</span></div>
-        <figcaption><b>Onboarding</b>From sign-up to verified account</figcaption>
-      </figure>
-      <figure data-reveal>
-        <div class="cs-placeholder"><span>Image to come: paying with the wallet on a merchant site, from choosing it to payment complete</span></div>
-        <figcaption><b>Paying on merchant sites</b>Signing up in the middle of a deposit</figcaption>
-      </figure>
-    </div>
+    <figure class="cs-media playable" data-reveal>
+      <button class="play-btn" type="button" aria-label="Pause animation">
+        <svg class="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="10" y1="15" x2="10" y2="9"/><line x1="14" y1="15" x2="14" y2="9"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+      </button>
+      <video src="img/wallet/onboarding.mp4?v=3" poster="img/wallet/onboarding-poster.jpg?v=3" width="1328" height="1000" autoplay muted loop playsinline preload="metadata" aria-label="Onboarding, step by step: a new user in Colombia creates an account with their phone number, enters the SMS code, creates a password, fills in their personal info and address and types in their ID number. The wallet confirms they are all set and their home builds itself, with balances at zero in pesos and dollars."></video>
+    </figure>
   </section>
 
   <!-- 05 -->
-  <section class="wrap cs cs-split" aria-labelledby="s5">
+  <section class="wrap cs cs-split flip" aria-labelledby="s5">
     <div class="cs-text">
       <header class="cs-head" data-reveal>
         <p class="cs-num">05. Designing as a system</p>
@@ -158,7 +157,7 @@
   </section>
 
   <!-- 06 -->
-  <section class="wrap cs cs-split flip" aria-labelledby="s6">
+  <section class="wrap cs cs-split" aria-labelledby="s6">
     <div class="cs-text">
       <header class="cs-head" data-reveal>
         <p class="cs-num">06. Testing and iterating</p>
