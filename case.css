@@ -291,7 +291,7 @@
 }
 .portal-chart {  /* a little bigger than its column (Ester): the square's empty sides run into the gap and the right edge, */
   position: relative; align-self: center; justify-self: end; aspect-ratio: 1;  /* and the empty strip under the legend into the padding */
-  width: min(calc(100% + 7rem), calc(var(--hero-h) + 3rem), 46rem); margin: -2rem -2rem -5rem 0;
+  width: min(calc(100% + 7rem), calc(var(--hero-h) + 3rem), 46rem); margin: -2rem 1rem -5rem 0;  /* 1rem in from the right: a little to the left (Ester) */
 }
 .portal-chart .pie img { position: absolute; inset: 0; width: 100%; height: 100%; }
 @media (min-width: 1001px) { .portal #s1 { white-space: normal; } }  /* its subtitle is long: let it wrap */
