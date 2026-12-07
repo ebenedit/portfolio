@@ -231,6 +231,8 @@ main > section:first-child { margin-top: 0; }
 .pie.play .pie-centre { animation: centre-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both; }
 .pie.armed .pie-lines { opacity: 0; }
 .pie.play .pie-lines { animation: lines-in 600ms ease-out 1250ms both; }  /* leader lines once the wedges have landed */
+.pie.armed .pie-labels { opacity: 0; }
+.pie.play .pie-labels { animation: lines-in 600ms ease-out 1750ms both; }  /* the percentages last, once the lines are in (Ester) */
 @keyframes wedge-in { from { opacity: 0; transform: rotate(-120deg) scale(0.35); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
 @keyframes lines-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes centre-in { from { transform: scale(0.8); } to { transform: none; } }
