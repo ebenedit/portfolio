@@ -226,7 +226,7 @@
         if (entries.some((e) => e.isIntersecting)) { play(); seen.disconnect(); }
       }, { threshold: 0.45 });
       seen.observe(el);
-      const card = el.closest('.card');
+      const card = el.closest('.card') || el;  // the Merchant Portal hero has the chart without a card
       card.addEventListener(matchMedia('(hover: hover)').matches ? 'mouseenter' : 'click', play);
     });
   }

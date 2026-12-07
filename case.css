@@ -278,3 +278,25 @@
   :root { --cs-text: calc(clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem) + 1px); }
   .case-facts, .cs-pair figcaption { font-size: calc(var(--step-small) + 1px); }
 }
+
+/* Merchant Portal: the hero takes the card's background, navy with a teal glow top right and a purple one bottom left,
+   and the card's payins chart builds itself in place of the screens, on the hero's background (legend.webp, not bg.jpg) */
+.portal .case-hero {
+  background:
+    radial-gradient(ellipse 48% 75% at 100% 0%, rgb(28 89 92 / 0.95), rgb(28 89 92 / 0)),
+    radial-gradient(ellipse 32% 60% at 0% 100%, rgb(52 3 104 / 0.95), rgb(52 3 104 / 0)),
+    radial-gradient(circle at 72% 55%, rgb(14 22 70 / 0.7), rgb(14 22 70 / 0) 28rem),
+    var(--case);
+  background-repeat: no-repeat; background-origin: border-box;
+}
+.portal-chart { position: relative; align-self: center; justify-self: end; width: min(100%, calc(var(--hero-h) - 1rem), 40rem); aspect-ratio: 1; }
+.portal-chart .pie img { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (min-width: 1301px) { .portal-chart { margin-right: clamp(0rem, 3vw, 3rem); } }
+@media (min-width: 1001px) { .portal #s1 { white-space: normal; } }  /* its subtitle is long: let it wrap */
+@media (max-width: 1300px) {  /* chart above, text below */
+  .portal-chart { order: -1; align-self: center; justify-self: auto; width: min(88%, 34rem); margin-bottom: -1rem; }
+  .portal .case-hero-text { margin: 0; padding: 0 0 clamp(2.5rem, 5vw, 4rem); background: none; }
+}
+.portal .lightbox::backdrop { background: rgb(0 7 49 / 0.92); }
+/* Teaser of the published page: the case shows 01, then fades into Coming soon (<body class="case portal is-teaser">) */
+.portal.is-teaser .case-body > :nth-child(n+2) { display: none; }
