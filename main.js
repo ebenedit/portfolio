@@ -5,6 +5,13 @@
   const toTop = () => { if (!location.hash) window.scrollTo(0, 0); };
   toTop();
   window.addEventListener('load', toTop);
+  // Arriving from another page with a #section (Get in touch, the case pages' menu): go there once the page has
+  // laid out, since the browser's own jump can land before the layout settles or not happen at all.
+  const toHash = () => {
+    const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
+  };
+  if (location.hash) window.addEventListener('load', toHash);
 
   // Preview control: the circle shows the next colour in the palette; a click moves the page to it.
   const swatch = document.querySelector('.next-ground');
