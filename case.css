@@ -300,5 +300,109 @@
   .portal .case-hero-text { margin: 0; padding: 0 0 clamp(2.5rem, 5vw, 4rem); background: none; }
 }
 .portal .lightbox::backdrop { background: rgb(0 7 49 / 0.92); }
-/* Teaser of the published page: the case shows 01, then fades into Coming soon (<body class="case portal is-teaser">) */
-.portal.is-teaser .case-body > :nth-child(n+2) { display: none; }
+/* Teaser of the published page: the case shows 01 to 03, then fades into Coming soon (<body class="case portal is-teaser">) */
+.portal.is-teaser .case-body > :nth-child(n+4) { display: none; }  /* 01 to 03 */
+
+/* Merchant Portal, 03: the Dashboard, then a zoom into Transactions with the pointer on 12:00 and its tooltip.
+   Everything is laid out in units of the 664 × 500 Figma frame (--u), so it scales with the box. */
+.dash-anim { position: relative; container-type: inline-size; aspect-ratio: 664 / 500; overflow: hidden;
+  background: #0a1036 url(img/portal/dashboard-bg.webp?v=1) center / cover; }
+.dash-anim > * { --u: calc(100cqw / 664); }
+.dash-zoom { position: absolute; left: 0; top: 0; width: calc(1440 * var(--u)); height: calc(2052 * var(--u));
+  transform-origin: 0 0; transform: translate(calc(170.6 * var(--u)), calc(40 * var(--u))) scale(0.2242);
+  border-radius: calc(40 * var(--u)) calc(40 * var(--u)) 0 0; overflow: hidden; box-shadow: 0 calc(40 * var(--u)) calc(120 * var(--u)) rgb(0 0 0 / 0.55); }
+.dash-zoom img { display: block; width: 100%; height: 100%; }
+.dash-dot { position: absolute; left: calc(584 * var(--u)); top: calc(var(--y) * var(--u)); width: calc(15 * var(--u)); aspect-ratio: 1;
+  translate: -50% -50%; border-radius: 50%; background: var(--c); border: calc(2.5 * var(--u)) solid #fff;
+  box-shadow: 0 0 0 calc(5 * var(--u)) color-mix(in srgb, var(--c) 30%, transparent); opacity: 0; }
+.dash-tip { position: absolute; left: calc(377 * var(--u)); top: calc(247.9 * var(--u)); translate: 0 -50%;  /* centred on the three dots */ display: grid; gap: calc(6 * var(--u));
+  padding: calc(10 * var(--u)) calc(12 * var(--u)); border-radius: calc(8 * var(--u)); font-size: calc(11.5 * var(--u)); line-height: 1.2;
+  color: #c9d2f5; background: rgb(9 15 50 / 0.96); border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgb(0 0 0 / 0.45); opacity: 0; white-space: nowrap; }
+.dash-tip b { color: #fff; font-weight: 600; }
+.dash-tip span { display: flex; align-items: center; gap: calc(6 * var(--u)); }
+.dash-tip span::before { content: ""; width: calc(7 * var(--u)); aspect-ratio: 1; border-radius: 50%; background: var(--c); }
+.dash-tip i { font-style: normal; color: #fff; margin-left: auto; padding-left: calc(14 * var(--u)); font-variant-numeric: tabular-nums; }
+.dash-cursor { position: absolute; left: calc(350.4 * var(--u)); top: calc(327.7 * var(--u)); width: calc(22 * var(--u)); opacity: 0; transform-origin: 21% 10%;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.4)); }
+
+/* Clicks as in the Checkout prototype: what is clicked dims for a moment, in dashboard units */
+.dash-link { position: absolute; left: calc(737 * var(--u)); top: calc(1140 * var(--u)); width: calc(74 * var(--u)); height: calc(17 * var(--u));
+  border-radius: calc(4 * var(--u)); background: rgb(16 26 72 / 0.6); opacity: 0; }
+
+/* The Transactions page that Show more opens, and the payment details a row opens (page units) */
+.dash-page { position: absolute; left: 0; top: 0; width: calc(1440 * var(--u)); height: calc(1128 * var(--u)); transform-origin: 0 0;
+  transform: translate(calc(38.4 * var(--u)), calc(40 * var(--u))) scale(0.4078); opacity: 0;
+  border-radius: calc(40 * var(--u)) calc(40 * var(--u)) 0 0; overflow: hidden; box-shadow: 0 calc(40 * var(--u)) calc(120 * var(--u)) rgb(0 0 0 / 0.55); }
+.dash-page img { display: block; width: 100%; height: 100%; }
+.dash-detail { height: calc(1182 * var(--u)); transform: translate(calc(-189 * var(--u)), calc(-28 * var(--u))) scale(0.7); }
+.dash-row { position: absolute; left: calc(289 * var(--u)); top: calc(786.5 * var(--u)); width: calc(1118 * var(--u)); height: calc(52.5 * var(--u));
+  background: rgb(16 26 72 / 0.55); opacity: 0; }
+
+.dash-anim.run .dash-zoom { animation: dash-zoom 18s cubic-bezier(0.65, 0, 0.35, 1) infinite, dash-fade 18s linear infinite; }
+.dash-anim.run .dash-page { animation: dash-list 18s cubic-bezier(0.65, 0, 0.35, 1) infinite, dash-list-fade 18s linear infinite; }
+.dash-anim.run .dash-detail { animation: dash-detail 18s cubic-bezier(0.65, 0, 0.35, 1) infinite, dash-detail-fade 18s linear infinite; }
+.dash-anim.run .dash-cursor { animation: dash-cursor 18s infinite; }
+.dash-anim.run .dash-tip { animation: dash-tip 18s infinite; }
+.dash-anim.run .dash-dot { animation: dash-dot 18s infinite; }
+.dash-anim.run .dash-link { animation: dash-link 18s infinite; }
+.dash-anim.run .dash-row { animation: dash-row 18s infinite; }
+.dash-anim.paused *, .dash-anim.is-paused * { animation-play-state: paused !important; }
+.dash-anim { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .dash-anim { cursor: auto; } .dash-anim .play-btn { display: none; } }
+/* 18 s: Dashboard overview, zoom into Transactions, pointer on 12:00 with the tooltip, pointer to Show more and a click;
+   the Transactions page opens from afar (same filters) and comes close on the table, the pointer clicks a row,
+   the payment's details open, then back to the Dashboard. */
+@keyframes dash-zoom {
+  0%, 6.67% { transform: translate(calc(170.6 * var(--u)), calc(40 * var(--u))) scale(0.2242); }
+  15%, 50% { transform: translate(calc(-252.5 * var(--u)), calc(-744.8 * var(--u))) scale(1.04); }
+  50.05%, 100% { transform: translate(calc(170.6 * var(--u)), calc(40 * var(--u))) scale(0.2242); }
+}
+@keyframes dash-fade { 0%, 47.8% { opacity: 1; } 49.2%, 94.44% { opacity: 0; } 97.78%, 100% { opacity: 1; } }
+@keyframes dash-list {
+  0%, 54.5% { transform: translate(calc(38.4 * var(--u)), calc(40 * var(--u))) scale(0.4078); }
+  61.67%, 100% { transform: translate(calc(-224 * var(--u)), calc(-400 * var(--u))) scale(0.8); }
+}
+@keyframes dash-list-fade { 0%, 49.2% { opacity: 0; } 51.1%, 71.67% { opacity: 1; } 73.89%, 100% { opacity: 0; } }
+/* The details open showing most of the page, scroll down to the breakdown, then fade out */
+@keyframes dash-detail {
+  0%, 79% { transform: translate(calc(-189 * var(--u)), calc(-28 * var(--u))) scale(0.7); }
+  93.3%, 100% { transform: translate(calc(-189 * var(--u)), calc(-327.6 * var(--u))) scale(0.7); }
+}
+@keyframes dash-detail-fade { 0%, 71.67% { opacity: 0; } 73.89%, 93.3% { opacity: 1; } 97.78%, 100% { opacity: 0; } }
+@keyframes dash-cursor {
+  0%, 15.56% { opacity: 0; transform: translate(calc(200 * var(--u)), calc(120 * var(--u))); }
+  16.67% { opacity: 1; transform: translate(calc(200 * var(--u)), calc(120 * var(--u))); animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+  21.67% { opacity: 1; transform: none; }
+  37.78% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  43.6%, 46.1% { opacity: 1; transform: translate(calc(214.1 * var(--u)), calc(123.3 * var(--u))); scale: 1; }
+  46.67% { transform: translate(calc(214.1 * var(--u)), calc(123.3 * var(--u))); scale: 1; }
+  47.2% { opacity: 1; transform: translate(calc(214.1 * var(--u)), calc(123.3 * var(--u))); scale: 1; }
+  48.9% { opacity: 0; transform: translate(calc(214.1 * var(--u)), calc(123.3 * var(--u))); scale: 1; }
+  62.78% { opacity: 0; transform: translate(calc(205 * var(--u)), calc(140 * var(--u))); }
+  63.89% { opacity: 1; transform: translate(calc(205 * var(--u)), calc(140 * var(--u))); animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+  68.89%, 70.5% { opacity: 1; transform: translate(calc(-99 * var(--u)), calc(-79.8 * var(--u))); scale: 1; }
+  71.1% { transform: translate(calc(-99 * var(--u)), calc(-79.8 * var(--u))); scale: 1; }
+  71.67% { opacity: 1; transform: translate(calc(-99 * var(--u)), calc(-79.8 * var(--u))); scale: 1; }
+  73.3%, 100% { opacity: 0; transform: translate(calc(-99 * var(--u)), calc(-79.8 * var(--u))); scale: 1; }
+}
+@keyframes dash-tip {
+  0%, 22.22% { opacity: 0; transform: translateY(calc(6 * var(--u))); }
+  23.89%, 37.78% { opacity: 1; transform: none; }
+  39.44%, 100% { opacity: 0; transform: none; }
+}
+@keyframes dash-dot {
+  0%, 21.67% { opacity: 0; scale: 0.4; }
+  23.3%, 37.78% { opacity: 1; scale: 1; }
+  39.44%, 100% { opacity: 0; scale: 1; }
+}
+@keyframes dash-link {
+  0%, 46.4% { opacity: 0; }
+  46.55%, 47.6% { opacity: 1; }
+  48%, 100% { opacity: 0; }
+}
+@keyframes dash-row {
+  0%, 70.9% { opacity: 0; }
+  71.05%, 72.1% { opacity: 1; }
+  72.5%, 100% { opacity: 0; }
+}

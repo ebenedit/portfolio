@@ -230,4 +230,22 @@
       card.addEventListener(matchMedia('(hover: hover)').matches ? 'mouseenter' : 'click', play);
     });
   }
+
+  // Merchant Portal Dashboard zoom: loops while on screen, holds still when scrolled away.
+  document.querySelectorAll('.dash-anim').forEach((el) => {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    new IntersectionObserver((entries) => {
+      const on = entries.some((e) => e.isIntersecting);
+      if (on) el.classList.add('run');
+      el.classList.toggle('paused', !on);
+    }, { threshold: 0.4 }).observe(el);
+    // Play and pause as on the case videos: a click on the button or the animation stops it on the
+    // current frame and goes on from there.
+    const btn = el.querySelector('.play-btn');
+    el.addEventListener('click', () => {
+      const stopped = el.classList.toggle('is-paused');
+      el.classList.add('run');
+      if (btn) btn.setAttribute('aria-label', stopped ? 'Play animation' : 'Pause animation');
+    });
+  });
 })();
