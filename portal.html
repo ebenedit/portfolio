@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Merchant Portal: giving merchants more autonomy · Ester Benedit</title>
-  <meta name="description" content="Case study: redesigning a B2B payments portal so merchants can track payment performance, investigate issues and manage team access from one place.">
+  <meta name="description" content="Case study: redesigning a B2B payments portal so merchants can monitor their payments, investigate issues and manage access from one place.">
   <meta name="robots" content="noindex"> <!-- draft: keep out of search until Ester approves it -->
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
@@ -40,7 +40,7 @@
 <section class="case-hero portal-hero wrap" aria-labelledby="case-title">
   <div class="case-hero-text">
     <h1 id="case-title"><span class="ln">Merchant Portal.</span> <span class="ln">Giving merchants</span> <span class="ln">more autonomy</span></h1>
-    <p>We redesigned the portal so merchants could track payment performance, investigate issues and manage team access from one place. As Product Design Manager, I led the design direction and worked with Product, Engineering and other stakeholders to bring the redesign into development.</p>
+    <p>We redesigned the portal so merchants could monitor their payments, investigate issues and manage access from one place. As Product Design Manager, I led the design and coordinated its handoff to development with Product, Engineering and other stakeholders.</p>
   </div>
   <div class="portal-chart"><div class="pie" role="img" aria-label="Payins chart: 10,556 dollars split by payment method, SPEI 29%, OXXO 27%, Cards 17%, BBVA 14% and others 13%"><img src="img/pie/legend.webp?v=1" width="1200" height="1200" alt=""><img class="w" src="img/pie/w0.webp?v=7" width="1200" height="1200" alt=""><img class="w" src="img/pie/w1.webp?v=7" width="1200" height="1200" alt=""><img class="w" src="img/pie/w2.webp?v=7" width="1200" height="1200" alt=""><img class="w" src="img/pie/w3.webp?v=7" width="1200" height="1200" alt=""><img class="w" src="img/pie/w4.webp?v=7" width="1200" height="1200" alt=""><img class="pie-centre" src="img/pie/centre.webp?v=6" width="1200" height="1200" alt=""><img class="pie-lines" src="img/pie/lines.webp?v=7" width="1200" height="1200" alt=""><img class="pie-labels" src="img/pie/labels.webp?v=1" width="1200" height="1200" alt=""></div></div>
 </section>
@@ -91,7 +91,7 @@
       <div class="cs-copy" data-reveal>
         <p>The previous menu listed more than 20 options at the same level. To find a feature, merchants had to scan the list and read each label. We grouped related tasks so people could see at a glance where to go.</p>
         <p>We gave frequent tasks, such as checking transactions or payouts, more prominence and grouped less frequently used settings under Tools. We placed Returns and Claims under Transactions, and Account Daily Balance under Balance. This structure lets us add features within existing areas as the portal grows.</p>
-        <p>We also added <b>breadcrumbs</b> to detail pages. A path like <i>Transactions → Transaction details</i> shows merchants where they are and gives them a direct way back to the list.</p>
+        <p>We also added breadcrumbs to detail pages. A path like <i>Transactions → Transaction details</i> shows merchants where they are and gives them a direct way back to the list.</p>
       </div>
     </div>
     <figure class="cs-media zoomable" data-reveal>
@@ -108,7 +108,7 @@
       </header>
       <div class="cs-copy" data-reveal>
         <p>We created a Dashboard that brings together balances, transaction trends, payouts and claims, alongside indicators such as conversion and decline rates. The charts link to the sections where merchants can investigate further.</p>
-        <p>If a merchant notices a rise in declined payments, they can open Transactions with <b>the same store, country and currency still selected</b>. From the list, they can filter by status, find a payment and open its details to review the activity history. They can then return to the list to continue their investigation.</p>
+        <p>If a merchant notices a rise in declined payments, they can open Transactions with the same store, country and currency still selected. From the list, they can filter by status, find a payment and open its details to review the activity history. They can then return to the list to continue their investigation.</p>
       </div>
     </div>
     <div class="cs-media dash-anim playable" data-reveal>
@@ -142,9 +142,8 @@
         <h2 id="s4">04. Exploring an AI-powered dashboard</h2>
       </header>
       <div class="cs-copy" data-reveal>
-        <p>The Dashboard gives merchants an overview of their business. With <b>AI Canvas</b>, we explored how merchants could create their own views. A merchant can ask a question in natural language, get an answer in a side panel and ask the assistant to turn the query into a dashboard with charts.</p>
+        <p>The Dashboard gives merchants an overview of their business. With <b>AI Canvas</b>, an exploration led by the Product Designer, we looked at how merchants could create their own views. A merchant can ask a question in natural language, get an answer in a side panel and ask the assistant to turn the query into a dashboard with charts.</p>
         <p>In the prototype, a merchant can ask for a daily overview of their operations in Brazil and get a dashboard showing incoming payments, payouts, conversion and failed transactions. The design includes options to save dashboards, pin the most useful ones and view their version history. A one-off question can become a view the team uses in its regular reviews.</p>
-        <p>To validate the concept, I would check whether merchants can verify that the dashboard reflects the market, date range and metrics they requested, and whether they return to it.</p>
       </div>
     </div>
     <figure class="cs-media zoomable" data-reveal>
@@ -154,26 +153,24 @@
   </section>
 
   <!-- 05 -->
-  <section class="wrap cs cs-split flip" aria-labelledby="s5">
+  <section class="wrap cs cs-split" aria-labelledby="s5">
     <div class="cs-text">
       <header class="cs-head" data-reveal>
-        <h2 id="s5">05. Leading the redesign and preparing for usability testing</h2>
+        <h2 id="s5">05. Prioritising the launch and preparing the next releases</h2>
       </header>
       <div class="cs-copy" data-reveal>
-        <p>In design reviews, I focused on decisions that affected several parts of the portal. One example was defining which filters should carry over between sections and which belonged to an individual view. Store, country and currency define the scope of an investigation, so they stay in place when a merchant moves from the Dashboard to Transactions. Payment status helps narrow down the transaction list.</p>
-        <p>These criteria gave the team a shared basis for evaluating proposals and room to work through each flow. I worked with Product to define the scope of each area and with Engineering to review how shared patterns would work in the frontend. The design system helped us keep tables, filters and statuses consistent, including in dark mode and white-label versions.</p>
-        <p>For the first phase, we prepared usability tests with internal participants. In the Dashboard-to-Transactions scenario, we want to see whether someone can spot the change, find the payment and interpret its status without help.</p>
+        <p>Feedback from merchants and requests from Support, Risk and Compliance broadened the scope of the redesign. We added new features to the proposal and, when preparing the first release, I worked with Product and Engineering to agree which ones should go into the MVP.</p>
+        <p>As design lead, I gave ground on the scope of the first version so we could launch sooner. We agreed to postpone several features and committed to adding them in regular releases after launch. The MVP is now in development.</p>
       </div>
     </div>
-    <div class="cs-placeholder cs-media" data-reveal><span>Image to come: a test plan card showing the scenario and the three behaviours to observe during the session</span></div>
   </section>
 
   <section class="wrap cs" aria-label="Closing">
     <div class="cs-close" data-reveal>
-      <p>This project reflects how my approach to design has evolved. Making the portal easier to use serves a clear business goal. We want merchants to handle more of their day-to-day work independently and rely less on support.</p>
-      <p>Usability testing will help us see whether merchants can investigate a payment without help. After rollout, we can track how long those tasks take and whether related support requests decrease.</p>
+      <p>After launch, we’ll gather feedback on merchant satisfaction and check whether merchants can investigate a payment without help, from spotting an issue on the Dashboard to finding the transaction and interpreting its status. We’ll also measure how long that journey takes and whether related support requests decrease.</p>
     </div>
   </section>
+
 
   <nav class="wrap case-next" aria-label="More case studies">
     <a class="pill outline" href="index.html#case-studies">All case studies</a>
