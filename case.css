@@ -300,9 +300,9 @@
   .portal .case-hero-text { margin: 0; padding: 0 0 clamp(2.5rem, 5vw, 4rem); background: none; }
 }
 .portal .lightbox::backdrop { background: rgb(0 7 49 / 0.92); }
-/* Teaser of the published page: the case shows 01 to 03, then fades into Coming soon (<body class="case portal is-teaser">) */
-.portal.is-teaser .case-body > :nth-child(n+4) { display: none; }  /* 01 to 03 */
-.portal.is-teaser .case-body { padding-bottom: calc(clamp(16rem, 12rem + 10vw, 22rem) + 3rem); }  /* the fade sits below 03, clear of the Dashboard animation */
+/* Teaser of the published page: the case shows 01 to 04, then fades into Coming soon (<body class="case portal is-teaser">) */
+.portal.is-teaser .case-body > :nth-child(n+5) { display: none; }  /* 01 to 04 */
+.portal.is-teaser .case-body { padding-bottom: calc(clamp(16rem, 12rem + 10vw, 22rem) + 3rem); }  /* the fade sits below the last image, without covering it */
 
 /* Merchant Portal, 03: the Dashboard, then a zoom into Transactions with the pointer on 12:00 and its tooltip.
    Everything is laid out in units of the 664 × 500 Figma frame (--u), so it scales with the box. */
